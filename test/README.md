@@ -1,47 +1,19 @@
-# Sample testbench for a Tiny Tapeout project
+# Prism functional verification
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+Run `make -C test` from the repository root with Icarus Verilog installed and
+the Python environment from `requirements.txt` activated. Run
+`python test/check_metadata.py` to check the manifest and interface metadata.
 
-## Setting up
+`test.py` models only the external interface. It verifies every raster clock
+across five frames: 640×480 active pixels in an 800×525 raster, sync pulses,
+porches, RGB blanking, both palettes, synchronized controls, animation in both
+directions, phase wraparound, unused pins, and reset during operation.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+For gate-level simulation, put the hardened Verilog netlist at
+`test/gate_level_netlist.v`, set `PDK_ROOT` to a directory containing `sky130A`,
+and run `make -C test GATES=yes`. GitHub Actions supplies these automatically.
+Both simulations run the same functional test without internal state access.
 
-## How to run
-
-To run the RTL simulation:
-
-```sh
-make -B
-```
-
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+Waveforms are optional: run `make -C test COMPILE_ARGS=-DDUMP_WAVES` to write
+`test/tb.vcd`, then open it with GTKWave or Surfer. Leave dumping off for normal
+full-frame regression runs to avoid large waveform files.

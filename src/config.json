@@ -21,6 +21,9 @@
 
   "//": "Repair at slow/max-RC and fast/min-RC as well as nominal; sign off all nine corners.",
   "RSZ_CORNERS": ["max_ss_100C_1v60", "min_ff_n40C_1v95", "nom_tt_025C_1v80"],
+  "//": "Recheck and repair electrical limits after routing estimates include wire loading.",
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 20,
   "TIMING_VIOLATION_CORNERS": ["*"],
   "MAX_SLEW_VIOLATION_CORNERS": ["*"],
   "MAX_CAP_VIOLATION_CORNERS": ["*"],

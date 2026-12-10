@@ -79,8 +79,13 @@ submission. No hardening results are included in this source repository.
 Local validation on 2026-12-10: Icarus Verilog 13.0, cocotb 2.0.1, Python
 3.13.9. `make -C test` passed (1 test, 0 failures, 0 skips), checking
 2,100,000 raster clocks plus reset checks in about 59 seconds. The metadata
-checker and standalone RTL compile also passed. Sky130 hardening and gate-level
-simulation have not been run; a PDK and hardened netlist are not present.
+checker and standalone RTL compile also passed. Sky130 hardening, fabrication precheck, gate-level simulation and viewer deployment
+run remotely through the repository's existing GitHub Actions workflows. See the
+[GDS workflow](https://github.com/BAINIIO/tt-prism-vga-sky130/actions/workflows/gds.yaml)
+for the reports and artifacts corresponding to each source commit. No local PDK
+installation is required. The hardening constraint is 39.721945 ns; resizer repair
+uses slow/max-RC, fast/min-RC and nominal corners. Setup, hold, slew and capacitance
+checks cover every signoff corner. Functional tests are identical for RTL and gates.
 
 ## External hardware
 
